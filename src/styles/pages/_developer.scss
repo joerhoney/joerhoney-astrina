@@ -15,3 +15,48 @@
     padding-bottom: 160px;
   }
 }
+
+// Skills: featured skills as a text-art dot-leader list, the rest inline.
+.skill-list {
+  display: grid;
+  // Name column: at least 16em, wider if a name needs it. The dots don't
+  // count toward its width (they only fill what's left).
+  grid-template-columns: minmax(16em, max-content) 1fr;
+  gap: 0.6em 1ch;
+  margin: 1.5em 0;
+  > div {
+    display: contents;
+  }
+  dt {
+    display: flex;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-family: Rubik, sans-serif;
+    font-weight: 700;
+    color: var(--color3);
+    &::after {
+      content: " ............................................................";
+      flex: 1 1 0;
+      width: 0;
+      overflow: hidden;
+      margin-left: 1ch;
+      opacity: 0.5;
+      font-family: monospace;
+      font-weight: 400;
+    }
+  }
+  dd {
+    margin: 0;
+  }
+  @media (max-width: 620px) {
+    grid-template-columns: 1fr;
+    gap: 0.2em;
+    dd {
+      margin-bottom: 0.8em;
+    }
+  }
+}
+.skill-others {
+  line-height: 1.7;
+}

@@ -152,8 +152,6 @@ deno.lock
 # Netlify
 .netlify
 
-# Gatsby source kept locally for reference during migration
-_gatsby/
 .DS_Store
 
 # Tina generated (rebuilt by tinacms dev/build; tina-lock.json is committed)

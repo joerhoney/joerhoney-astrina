@@ -60,6 +60,9 @@ const ogImage = new URL(image, Astro.site);
     </script>
   </head>
   <body transition:animate="none">
-    <slot />
+    <!-- body > div carries the page background (src/styles/base/_elements.scss) -->
+    <div id="site">
+      <slot />
+    </div>
   </body>
 </html>

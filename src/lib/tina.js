@@ -14,3 +14,6 @@ export const published = (nodes) =>
     .sort((a, b) => new Date(b.published ?? 0) - new Date(a.published ?? 0));
 
 export { client };
+
+/** Drafts get pages only in `astro dev` (never in any build, even build:local). */
+export const showDrafts = !process.argv.includes("build") && import.meta.env.DEV;

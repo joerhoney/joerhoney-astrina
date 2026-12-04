@@ -5,7 +5,7 @@ summary: "A comparison of a final WordPress theme to its original PSD mockup for
 description: "A comparison of a final WordPress theme to its original PSD mockup for Dr. Alidadi's website, by Joe Rhoney."
 published: "2016-08-29T00:00:00.000Z"
 weight: 0
-screenshot: "/uploads/work/alidadi-psd.webp"
+screenshot: "/uploads/screenshots/westchestergentledentistry-home.webp"
 skills: 
   - "WordPress Plugins"
   - "WordPress Theme"

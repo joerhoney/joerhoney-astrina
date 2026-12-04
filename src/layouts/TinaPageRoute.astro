@@ -1,0 +1,18 @@
+---
+// Renders one document of the Pages collection (see src/pages/*.astro).
+import Base from "./Base.astro";
+import TinaPage from "../../tina/pages/Page.jsx";
+import { client } from "../lib/tina.js";
+
+const { file } = Astro.props;
+const data = await client.queries.page({ relativePath: file });
+const page = data.data.page;
+---
+<Base
+  title={page.title}
+  fullTitle={page.fullTitle ?? undefined}
+  description={page.description ?? undefined}
+  keywords={page.keywords ?? undefined}
+>
+  <TinaPage {...data} client:tina />
+</Base>

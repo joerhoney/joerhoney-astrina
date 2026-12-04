@@ -1,0 +1,12 @@
+---
+import TinaPageRoute from "../layouts/TinaPageRoute.astro";
+import { all } from "../lib/tina.js";
+
+export async function getStaticPaths() {
+  const special = ["home", "not-found"];
+  return (await all("page"))
+    .filter((p) => !special.includes(p._sys.filename))
+    .map((p) => ({ params: { slug: p._sys.filename }, props: { file: p._sys.relativePath } }));
+}
+---
+<TinaPageRoute file={Astro.props.file} />

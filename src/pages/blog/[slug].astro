@@ -1,10 +1,10 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Post from "../../../tina/pages/Post.jsx";
-import { all, client } from "../../lib/tina.js";
+import { all, client, showDrafts } from "../../lib/tina.js";
 
 export async function getStaticPaths() {
-  const posts = (await all("blog")).filter((p) => !p.draft || import.meta.env.DEV);
+  const posts = (await all("blog")).filter((p) => !p.draft || showDrafts);
   return posts.map((p) => ({ params: { slug: p._sys.filename }, props: { file: p._sys.relativePath } }));
 }
 

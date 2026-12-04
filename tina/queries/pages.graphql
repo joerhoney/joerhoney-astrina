@@ -1,3 +1,0 @@
-query pageList {
-  pageConnection { edges { node { _sys { filename } } } }
-}

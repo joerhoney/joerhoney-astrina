@@ -6,7 +6,7 @@ import Tags from "./Tags.jsx";
  * Like Showcase, but for a group of related projects: the copy sits on one
  * side and the project cards (children) on the other.
  */
-const Collection = ({ children, desc, paragraphs, skills, title }) => (
+const Collection = ({ body, children, desc, paragraphs, skills, title }) => (
   <div className="collection">
     <div className="about">
       <div className="heading">
@@ -16,6 +16,7 @@ const Collection = ({ children, desc, paragraphs, skills, title }) => (
       {paragraphs?.map((paragraph, index) => (
         <p key={index}>{paragraph}</p>
       ))}
+      {body}
       {skills && <Tags items={skills} />}
     </div>
     <div className="cards">{children}</div>

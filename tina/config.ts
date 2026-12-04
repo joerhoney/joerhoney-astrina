@@ -6,7 +6,7 @@ import { projects } from "./collections/projects";
 
 export default defineConfig({
   branch:
-    process.env.TINA_BRANCH || process.env.HEAD || process.env.BRANCH || "main",
+    process.env.TINA_BRANCH || process.env.CF_PAGES_BRANCH || "main",
   clientId: process.env.TINA_CLIENT_ID || "local",
   token: process.env.TINA_TOKEN || "local",
   build: { outputFolder: "admin", publicFolder: "public" },

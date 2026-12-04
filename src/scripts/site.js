@@ -50,7 +50,20 @@ document.addEventListener("astro:before-swap", () => {
   stops = [];
 });
 
+// Art parallax tuner: only on a local server (pnpm dev / preview) or inside
+// Tina's visual editor (an iframe). Checked at runtime rather than with
+// import.meta.env.DEV, which `tinacms dev -c "astro build"` sets to true. The
+// dynamic import keeps the tuner out of visitors' downloads.
+async function initTuner() {
+  const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  const editing = local || window.self !== window.top;
+  if (!editing || !document.querySelector(".art-parallax")) return;
+  const { default: mountTuners } = await import("../motion/mountTuner.jsx");
+  stops.push(mountTuners());
+}
+
 document.addEventListener("astro:page-load", () => {
   initScheme();
   initGradientFields();
+  initTuner();
 });
