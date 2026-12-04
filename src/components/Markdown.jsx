@@ -30,7 +30,10 @@ const CodeBlock = ({ lang, value }) => {
   );
 };
 
-const components = { code_block: CodeBlock };
+const components = {
+  code_block: CodeBlock,
+  Signoff: () => <b className="font-heading signoff">:j</b>,
+};
 
 // Text tokens editors can type in rich text: {{years}} = years since 2006.
 const tokens = {
@@ -47,8 +50,23 @@ const fillTokens = (node) => {
   return out;
 };
 
-/** Renders a Tina rich-text field. */
-const Markdown = ({ content }) =>
-  content ? <TinaMarkdown content={fillTokens(content)} components={components} /> : null;
+// Puts the ":j" sign-off at the end of the last paragraph.
+const addSignoff = (root) => {
+  const kids = [...(root.children ?? [])];
+  const i = kids.findLastIndex((n) => n.type === "p");
+  if (i < 0) return root;
+  kids[i] = {
+    ...kids[i],
+    children: [...kids[i].children, { type: "mdxJsxTextElement", name: "Signoff", props: {}, children: [{ type: "text", text: "" }] }],
+  };
+  return { ...root, children: kids };
+};
+
+/** Renders a Tina rich-text field. signoff appends ":j" to the last paragraph. */
+const Markdown = ({ content, signoff }) => {
+  if (!content) return null;
+  const filled = fillTokens(content);
+  return <TinaMarkdown content={signoff ? addSignoff(filled) : filled} components={components} />;
+};
 
 export default Markdown;

@@ -34,10 +34,7 @@
   }
 }
 
-// Contact sign-off ":j" sits at the end of the last paragraph.
-.text > p:has(+ .signoff) {
-  display: inline;
-}
+// Contact sign-off ":j" (added to the end of the last paragraph).
 .signoff {
   margin-left: 0.5ch;
 }

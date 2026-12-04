@@ -1,6 +1,6 @@
 ---
 title: "The Case for <dl>, <dt>, and <dd>"
-description: "Stop faking term–definition markup with divs. Learn when and why to use &lt;dl&gt;, &lt;dt&gt;, and &lt;dd&gt; for cleaner, more accessible HTML."
+description: "Stop faking term–definition markup with divs. Learn when and why to use <dl>, <dt>, and <dd> for cleaner, more accessible HTML."
 published: "2026-04-29T00:00:00.000Z"
 draft: false
 image: "/uploads/blog/use-dl-dt-dd-html-semantics.webp"

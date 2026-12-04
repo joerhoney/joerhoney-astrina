@@ -33,9 +33,10 @@ const Buttons = ({ items }) =>
   items?.length ? (
     <p>
       {items.map((b) => (
-        <Button key={b.link + b.label} href={b.link}>
+        // Plain links: <Button> holds a <div>, which can't sit in a <p>.
+        <a className="button" href={b.link} key={b.link + b.label}>
           {b.label}
-        </Button>
+        </a>
       ))}
     </p>
   ) : null;
@@ -45,9 +46,14 @@ const Prose = ({ block }) => (
   <section className={block.className || "alignable pb-md"} id={block.sectionId || undefined}>
     <article className={block.articleClass || undefined} data-tina-field={tinaField(block)}>
       {block.heading && <h2 className={block.tilt ? "tilt" : undefined}>{block.heading}</h2>}
-      <div className={block.textClass || undefined}>
+      {/* Unwrapped unless it has classes: the heading tilts when a <p> follows it. */}
+      {block.textClass ? (
+        <div className={block.textClass}>
+          <Markdown content={block.body} />
+        </div>
+      ) : (
         <Markdown content={block.body} />
-      </div>
+      )}
       <Buttons items={block.buttons} />
     </article>
     <Portrait block={block} />
@@ -130,6 +136,7 @@ const Contact = ({ block }) => (
     subject={block.subject || "General Inquiry"}
     button={block.button || "Email Me"}
     id={block.sectionId || "contact"}
+    field={tinaField(block, "body")}
     aside={
       block.image ? (
         <div className="wrapper-joe">
@@ -138,10 +145,8 @@ const Contact = ({ block }) => (
       ) : undefined
     }
   >
-    <div className="text" data-tina-field={tinaField(block, "body")}>
-      <Markdown content={block.body} />
-      {block.signoff && <b className="font-heading signoff">:j</b>}
-    </div>
+    {/* No wrapper: the heading tilts when a <p> directly follows it. */}
+    <Markdown content={block.body} signoff={block.signoff} />
     {block.pulls?.length > 0 && (
       <div className="columns-2 pb-xs">
         {block.pulls.map((p, i) => (
@@ -175,10 +180,12 @@ const Skills = ({ block }) => (
         <p className="skill-others">
           <b>{block.othersLabel || "Also:"}</b>{" "}
           {block.others.map((s, i) => (
-            <span key={i}>
-              {s}
-              {i < block.others.length - 1 && <span aria-hidden="true"> · </span>}
-            </span>
+            <React.Fragment key={i}>
+              <span className="skill-others__item">
+                {s}
+                {i < block.others.length - 1 && <span aria-hidden="true">{" ·"}</span>}
+              </span>{" "}
+            </React.Fragment>
           ))}
         </p>
       )}

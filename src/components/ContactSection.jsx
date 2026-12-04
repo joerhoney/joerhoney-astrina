@@ -13,7 +13,8 @@ import Arrow from "./Arrow.jsx";
  *   </ContactSection>
  *
  * className replaces the default look ("layer-skew layer-cta pb-sm");
- * aside renders after the article (e.g. a portrait).
+ * aside renders after the article (e.g. a portrait). field is the Tina
+ * click-to-edit id for the article.
  */
 const ContactSection = ({
   heading = "Contact Me",
@@ -23,9 +24,10 @@ const ContactSection = ({
   className = "layer-skew layer-cta pb-sm",
   aside,
   id = "contact",
+  field,
 }) => (
   <section className={`alignable jump-target ${className}`} id={id}>
-    <article className="self-center">
+    <article className="self-center contact-body" data-tina-field={field}>
       <h2>{heading}</h2>
       {children}
       <Arrow className="self-right" inward>

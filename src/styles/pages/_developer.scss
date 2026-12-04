@@ -59,4 +59,8 @@
 }
 .skill-others {
   line-height: 1.7;
+
+  &__item {
+    white-space: nowrap;
+  }
 }

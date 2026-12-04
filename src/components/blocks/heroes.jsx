@@ -32,9 +32,8 @@ const HomeHero = ({ block }) => (
               {block.heading}
             </h2>
           )}
-          <div data-tina-field={tinaField(block, "body")}>
-            <Markdown content={block.body} />
-          </div>
+          {/* No wrapper: the tilted heading needs a <p> right after it. */}
+          <Markdown content={block.body} />
           {block.jumpTo && (
             <a
               href={`#${block.jumpTo}`}

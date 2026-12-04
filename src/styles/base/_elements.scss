@@ -106,6 +106,7 @@ a:not([class]) {
 // (kept as separate selectors: th/td links must stay lower-specificity than
 // a:not([class]))
 .text a,
+.contact-body > p a,
 th a,
 td a {
   transition: border-bottom ease 0.2s;
@@ -115,6 +116,7 @@ td a {
   text-decoration: none;
 }
 .text :is(a:focus, a:hover):not(.button),
+.contact-body > p :is(a:focus, a:hover),
 :is(th, td) :is(a:focus, a:hover) {
   border-bottom: 4px solid var(--color6);
 }
