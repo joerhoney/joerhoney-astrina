@@ -5,7 +5,7 @@
   "private": true,
   "packageManager": "pnpm@10.24.0",
   "engines": {
-    "node": ">=20.19.0"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "tinacms dev --datalayer-port 9002 -c \"astro dev\"",
