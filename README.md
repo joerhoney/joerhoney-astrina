@@ -30,6 +30,15 @@ Astro 5 + TinaCMS 3. Static site; pages are edited in Tina's visual editor.
 
 On the Creative page, click a piece of art to tune it. It loads only on localhost or inside Tina's editor, never for visitors. "Copy changes" copies the changed values; enter them in Tina (Creative → Art parallax → Pieces).
 
+## Tina dark mode
+
+The admin follows the OS light/dark setting. Tina has no theme support, so
+`tina/darkMode.ts` (run from `cmsCallback` in `tina/config.ts`) rewrites every
+colour in Tina's CSS as `light-dark(original, dark)` using one lightness rule,
+without targeting class names. To force a theme, run
+`localStorage.tinaTheme = "dark"` (or `"light"`) in the admin's console and
+reload.
+
 ## Deploying (Cloudflare Pages)
 
 - Build command `pnpm build`, output directory `dist`.
