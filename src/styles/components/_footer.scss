@@ -1,0 +1,42 @@
+@use "../tokens" as *;
+
+footer {
+  overflow: hidden;
+  position: relative;
+  transform-origin: bottom left;
+  width: 100vw;
+  .footer__inner {
+    padding: 60px 20px 0;
+    color: var(--color5);
+    transition: color ease 1s;
+    position: relative;
+    z-index: 1;
+    &::before {
+      background-image: var(--gradFooter);
+      content: "";
+      display: block;
+      opacity: 0.66;
+      transition: opacity ease 1s;
+      transform: skewY($tilt);
+      transform-origin: top left;
+
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: -1;
+    }
+  }
+  .copyright {
+    font-size: 0.8rem;
+  }
+  &:hover {
+    .footer__inner {
+      color: var(--color6);
+    }
+    .footer__inner::before {
+      opacity: 1;
+    }
+  }
+}

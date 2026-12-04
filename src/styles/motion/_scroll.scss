@@ -1,0 +1,52 @@
+// S C R O L L   C H O R E O G R A P H Y
+// CSS-only (animation-timeline: view()), like the Home parallax: no JS.
+// Each element runs its sequence as it enters the viewport, so the page
+// assembles itself in order as you scroll. Content is at rest without
+// support or with reduced motion.
+@use "../tokens" as *;
+@use "motion" as *;
+
+// Screenshots slide in from off-screen, so keep that off the scrollbar.
+main {
+  overflow-x: clip;
+}
+
+@include moving {
+  @supports (animation-timeline: view()) {
+    // Showcase: screenshot from its side first, then the chips one by one.
+    main > section .showcase > img {
+      animation-duration: 1ms; // any non-zero value; the timeline sets the pace
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-name: shot-slide;
+      animation-timeline: view();
+      animation-range: entry 10% cover 25%;
+    }
+    main > section .skills li {
+      animation-duration: 1ms; // any non-zero value; the timeline sets the pace
+      animation-timing-function: ease-in-out;
+      animation-name: chip-rise;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+
+@keyframes shot-slide {
+  from {
+    transform: translateX(-60vw);
+    animation-timing-function: $expo-out;
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes chip-rise {
+  from {
+    transform: translateY(400%);
+    // animation-timing-function: $expo-out;
+  }
+  to {
+    transform: translateY(0);
+  }
+}

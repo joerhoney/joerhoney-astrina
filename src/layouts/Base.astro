@@ -1,0 +1,65 @@
+---
+// Document shell: <head> (SEO, fonts, global styles) and the client router.
+// The page body (a React tree, hydrated only inside Tina's editor) goes in the slot.
+import "../styles/prism.css";
+import "../styles/main.scss";
+import { ClientRouter } from "astro:transitions";
+
+interface Props {
+  title?: string;
+  fullTitle?: string;
+  description?: string;
+  image?: string;
+  keywords?: string;
+}
+
+const site = {
+  title: ":joe rhoney",
+  description: "Web Developer and Artist.",
+  image: "/og.jpg",
+  twitter: "@joerhoney",
+};
+
+const {
+  title,
+  fullTitle,
+  description = site.description,
+  image = site.image,
+  keywords = "Joe Rhoney, Developer, Illustrator",
+} = Astro.props;
+
+const seoTitle = fullTitle ?? (title ? `${title} | ${site.title}` : site.title);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#121f26" />
+    <link rel="icon" type="image/png" href="/uploads/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap" rel="stylesheet" />
+    <title>{seoTitle}</title>
+    <meta name="description" content={description} />
+    {keywords && <meta name="keywords" content={keywords} />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={seoTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content={site.twitter} />
+    <ClientRouter fallback="none" />
+    <script>
+      import "../scripts/site.js";
+    </script>
+  </head>
+  <body transition:animate="none">
+    <slot />
+  </body>
+</html>

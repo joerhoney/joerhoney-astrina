@@ -1,0 +1,67 @@
+@use "../tokens" as *;
+
+/* Blog */
+:root:has(.blog),
+body:has(.blog) {
+  font-family: monospace;
+  box-sizing: border-box;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+.blog {
+  box-sizing: border-box;
+  height: 100vh;
+  transform: skew(-$tilt);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0 20vh;
+  margin: 0 -20vh;
+  position: relative;
+}
+.blog .square {
+  transform: skew($tilt);
+}
+a.post-link {
+  color: var(--color6);
+}
+.post-date {
+  color: var(--color5);
+}
+.blog h1 {
+  font-size: calc(6vh + 4vw);
+  margin-right: u(16);
+  margin-top: u(16);
+  padding: 0;
+  text-align: right;
+  transform: skewY($tilt);
+  transform-origin: top right;
+}
+@media screen and (min-width: 800px) {
+  .blog h1 {
+    font-size: calc(6vh + 4vw);
+    margin-right: 12vw;
+  }
+}
+.hero.post img {
+  filter: contrast(0.5);
+}
+.blog article {
+  box-sizing: border-box;
+  transform: skew($tilt);
+  padding-bottom: u(4);
+  position: relative;
+}
+.blog article:last-of-type {
+  margin-bottom: 25vh;
+}
+.blog article a img {
+  width: 100%;
+  clip-path: polygon(0 0, 100% 0%, 85.84% 100%, 0 61.64%);
+  display: inline-block;
+  object-fit: cover;
+  transition: clip-path ease 0.2s;
+}
+.blog article a:hover img {
+  clip-path: polygon(0 0, 100% 0%, 100% 100%, 0 100%);
+}

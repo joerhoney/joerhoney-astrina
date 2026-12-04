@@ -1,0 +1,168 @@
+// G L Y P H   H E R O   (src/sections/GlyphHero.js)
+@use "../tokens" as *;
+@use "motion" as *;
+
+.glyph-hero {
+  // Field colours, read by the WebGPU shader (src/motion/gradientField.js).
+  --field-a: #feeaa8;
+  --field-b: #ffa082;
+  --field-c: #ff3f55;
+  --glyph-size: min(2.1vh, 1.9vw);
+
+  @supports (height: 100dvh) {
+    --glyph-size: min(2.1dvh, 1.9vw);
+  }
+
+  display: grid;
+  position: relative;
+  grid-template-rows: 1fr;
+  // minmax(0, …): the text art can't wrap, so let it run under the title
+  // rather than widen its column and push the title off the right edge.
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  // Exactly the viewport's height. dvh follows mobile browsers' address bar
+  // as it shows and hides; vh is the fallback.
+  box-sizing: border-box;
+  background: linear-gradient(
+    70deg,
+    var(--field-a),
+    var(--field-b) 55%,
+    var(--field-c)
+  );
+  padding: u(6);
+  height: 100vh;
+  overflow: hidden;
+
+  @supports (height: 100dvh) {
+    height: 100dvh;
+  }
+
+  @include dark {
+    --field-a: #121f26;
+    --field-b: #5d2942;
+    --field-c: #ce2c3e;
+  }
+
+  &__field {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  &__art {
+    position: absolute;
+    top: 0;
+    right: 0;
+    opacity: 0.35;
+    mix-blend-mode: luminosity;
+    // Static soft edge so the art has no hard left border (not animated).
+    mask-image: linear-gradient(to right, transparent, #000 45%);
+    width: 62%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
+  &__glyph {
+    position: relative;
+    grid-area: 1 / 1;
+    margin: 0;
+    background: linear-gradient(
+      var(--color6),
+      var(--color5),
+      var(--color4),
+      var(--color3)
+    );
+    // As wide as its text (it may run past its column): the gradient is
+    // clipped to the text, and only paints inside this box.
+    width: max-content;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font: 400 var(--glyph-size) / 1.1 $font-body;
+    letter-spacing: -0.08em;
+    span {
+      display: block;
+    }
+  }
+  &__title {
+    position: relative;
+    // The site's heading treatment: skewed up to the slant, with the oblique
+    // style leaning the letters back upright, so the lines stack on the
+    // slant. A narrow box (min-content) puts each word on its own line, all
+    // lined up on the right. It spans the whole hero, so a long title can
+    // overlap the text art instead of running off the right edge.
+    // Sits over the bottom of the hero (as on phones), so the text art
+    // stays centred.
+    grid-area: 1 / 1 / 2 / 3;
+    align-self: end;
+    justify-self: end;
+    transform: skewY($tilt);
+    transform-origin: bottom right;
+    margin: 0;
+    width: min-content;
+    max-width: 100%;
+    color: var(--color5);
+    font: oblique 700 min(13vw, 18vh) / 0.9 $font-heading;
+    text-align: right;
+    text-transform: lowercase;
+  }
+  @media (max-width: 700px) {
+    grid-template-columns: minmax(0, 1fr);
+    --glyph-size: 2.3vw;
+    &__art {
+      width: 100%;
+    }
+    &__title {
+      grid-area: 1 / 1;
+    }
+  }
+}
+
+@include moving {
+  // Print the glyph one row at a time, each row sliding in from the left.
+  .glyph-hero__glyph span {
+    animation: glyph-print 700ms $expo-out both;
+    animation-delay: calc(var(--row) * 22ms);
+  }
+  // Hold every entrance while the page-transition panel still covers it.
+  html[data-shutter="covering"] .glyph-hero * {
+    animation-play-state: paused;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    // Parallax: from the first pixel of page scroll, the glyph and the art
+    // drift down at different speeds (vertical only), like the Home J.
+    .glyph-hero__glyph,
+    .glyph-hero__art {
+      animation-duration: 1ms; // any non-zero value; the timeline sets the pace
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-name: parallax-glyph;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    .glyph-hero__art {
+      animation-name: parallax-art;
+    }
+  }
+}
+
+@keyframes glyph-print {
+  from {
+    translate: -110vw 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes parallax-glyph {
+  to {
+    transform: translateY(30vh);
+  }
+}
+@keyframes parallax-art {
+  to {
+    transform: translateY(55vh);
+  }
+}

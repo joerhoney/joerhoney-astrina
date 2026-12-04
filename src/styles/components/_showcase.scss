@@ -1,0 +1,146 @@
+@use "../tokens" as *;
+
+.showcase,
+.collection {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-self: center;
+  box-sizing: border-box;
+  margin-top: u(16);
+  margin-bottom: u(16);
+  padding: 0 u(8);
+  width: 100%;
+  max-width: 1200px;
+}
+:is(.showcase, .collection) .heading {
+  position: relative;
+}
+:is(.showcase, .collection) h3 {
+  display: flex;
+
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 40px);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: flex-end;
+  transform: skew(0, $tilt);
+  transform-origin: bottom right;
+  margin-top: 0;
+  width: 360px;
+  max-width: 100%;
+  font-style: oblique;
+  font-size: 2rem;
+  text-align: right;
+}
+:is(.showcase, .collection) h3 + p.desc::before {
+  display: block;
+  float: right;
+  clear: right;
+  shape-outside: polygon(28% 0%, 100% 0%, 100% 80%, 87% 80%);
+  width: 220px;
+  height: 41px;
+  content: "";
+}
+:is(.showcase, .collection) p.desc {
+  font-weight: bold;
+}
+:is(.showcase, .collection) img {
+  display: block;
+  box-sizing: border-box;
+  margin-bottom: 0;
+  width: 100%;
+  max-width: 100%;
+}
+.showcase img {
+  margin-bottom: 1em;
+  border-radius: var(--radius);
+}
+:is(.showcase, .collection) ul.skills {
+  margin: 0 0 u(4);
+  padding: 0;
+  list-style: none;
+}
+:is(.showcase, .collection) ul.skills li {
+  color: var(--color3);
+  font-weight: bold;
+  white-space: nowrap;
+}
+:is(.showcase, .collection) a.button {
+  display: inline-block;
+  align-self: center;
+  box-sizing: border-box;
+  margin-top: 0;
+  margin-bottom: 0;
+  width: 100%;
+  font-weight: bold;
+}
+.collection a.button {
+  display: block;
+}
+:is(.showcase, .collection) ul.skills li {
+  display: inline-block;
+}
+.collection .card {
+  margin-bottom: u(8);
+  border-radius: var(--radius);
+  background-color: var(--color1);
+}
+.collection .card > *:first-child {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.collection .card > *:last-child {
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+@include up(sm) {
+  .showcase,
+  .collection {
+    display: grid;
+    grid-template-rows: [top] auto;
+    grid-template-columns: [sticky] 1fr [scroll] 1fr;
+    gap: 0 u(8);
+  }
+  .showcase img {
+    position: sticky;
+    top: calc(50% - ((100vw - 144px) / 2 * 0.625 / 2));
+    grid-row: top / span 4;
+    grid-column: sticky;
+    margin-bottom: 0;
+    min-width: 0;
+  }
+  .collection .cards {
+    grid-row: top / span 4;
+    grid-column: sticky;
+    min-width: 0;
+  }
+  .collection .card {
+    position: sticky;
+    top: 124px;
+  }
+  .collection .about {
+    position: sticky;
+    top: 120px;
+  }
+  .card .button {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+  }
+}
+@include up(lg) {
+  .showcase img {
+    top: calc(50% - ((100vw - 192px) / 2 * 0.625 / 2));
+  }
+}
+@include up(xl) {
+  .showcase,
+  .collection {
+    grid-template-columns: [sticky] 500px [scroll] auto;
+  }
+}
+@media (max-width: 1000px) and (max-height: 480px) {
+  .collection .card {
+    position: static;
+  }
+}

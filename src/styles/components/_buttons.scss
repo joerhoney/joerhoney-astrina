@@ -1,0 +1,104 @@
+@use "../tokens" as *;
+
+.button,
+button {
+  background-color: var(--color3);
+  background-image: var(--gradButton);
+  border: none;
+  border-radius: var(--radius);
+  color: var(--textButton);
+  display: inline-block;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  margin-top: 0;
+  padding: u(2) u(3);
+
+  position: relative;
+  text-decoration: none;
+  transition: background-color ease 0.5s;
+  &:focus,
+  &:hover {
+    background-color: var(--color4);
+  }
+  &:has(.window) .text {
+    margin: 0 u(-1) 1em;
+  }
+  .window {
+    background-color: var(--darkish);
+    border-radius: var(--radius);
+    box-shadow: inset 0 0 0.5em var(--dark);
+    color: var(--light);
+    font-weight: normal;
+    margin: 0 u(-1);
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 8px;
+    text-shadow: 0 0 0.5em var(--lightish);
+  }
+  &:has(.icon) {
+    padding-right: u(8);
+  }
+  .icon {
+    padding: 0;
+    position: absolute;
+    top: calc(50% - 0.5em);
+    right: u(3);
+  }
+}
+.cta,
+.layer-cta {
+  .button,
+  button {
+    background-color: var(--color6);
+    background-image: var(--gradKnockout);
+    color: var(--knockout);
+    mix-blend-mode: var(--multiscreen);
+    &:focus,
+    &:hover {
+      background-color: var(--color5);
+    }
+  }
+}
+p .button {
+  border: none;
+  margin-right: 1em;
+  &:focus,
+  &:hover {
+    border: none;
+  }
+}
+.multibutton {
+  background-color: var(--color3);
+  background-image: var(--gradButton);
+  border: none;
+  border-radius: var(--radius);
+  display: flex;
+  margin-bottom: 1rem;
+  margin-top: 0;
+  padding: 0;
+  > * {
+    border-radius: var(--radius);
+    color: var(--textButton);
+    font-weight: bold;
+    margin: 0;
+    padding: u(2) u(3);
+    position: relative;
+    text-decoration: none;
+    transition: background-color ease 0.5s;
+    &:focus,
+    &:hover {
+      background-color: var(--color4);
+      color: var(--textButton);
+    }
+  }
+  &:has(.icon) {
+    padding-right: u(8);
+  }
+  .icon {
+    padding: 0;
+    position: absolute;
+    top: calc(50% - 0.5em);
+    right: u(3);
+  }
+}
+

@@ -1,0 +1,120 @@
+@use "../tokens" as *;
+
+// C O M P A R E   V I E W
+// Full-screen before/after view (src/templates/work-compare.js).
+
+.details {
+  padding-top: 100px;
+  overflow: hidden;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  transform-origin: bottom left;
+  .details__inner {
+    padding: 0 20px;
+    color: var(--color5);
+    transition: color ease 1s;
+    position: relative;
+    z-index: 1;
+    &::before {
+      background-image: var(--gradFooter);
+      content: "";
+      display: block;
+      opacity: 0.66;
+      transition: all ease 0.3s;
+      transform: skewY($tilt) translateY(-50px);
+      transform-origin: top left;
+
+      position: absolute;
+      top: -50px;
+      left: 0;
+      right: 0;
+      bottom: -50px;
+      z-index: -1;
+    }
+    h1 {
+      color: var(--color6);
+      font-size: 16px;
+      margin-bottom: 16px;
+      width: 100%;
+      max-width: 360px;
+      text-transform: unset;
+      transition: all ease 0.3s;
+    }
+    .details__content {
+      height: 0;
+      overflow: auto;
+      transition: height 0.3s ease;
+    }
+    &:focus,
+    &:hover {
+      color: var(--color6);
+      &::before {
+        opacity: 1;
+        transform: skewY(0deg) translateY(0px);
+      }
+      h1 {
+        color: var(--color5);
+        font-size: 2rem;
+        max-width: 100%;
+      }
+      .details__content {
+        height: 33vh;
+        transition: height 0.3s ease;
+      }
+    }
+  }
+}
+body :has(.compare-view) {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+}
+.compare-view {
+  background-color: var(--color1);
+  background-attachment: fixed;
+  background-image: var(--gradBg);
+  background-repeat: no-repeat;
+  left: var(--gap);
+  right: var(--gap);
+  position: absolute;
+  img {
+    border-radius: var(--radius);
+    display: block;
+    max-width: 100%;
+    margin: auto;
+  }
+  .compare-view__before {
+    padding: var(--gap) 0 calc(var(--gap) + 172px);
+    position: absolute;
+    left: 0;
+    right: calc(50% + (var(--gap) / 2));
+    transition: right 0.3s ease;
+  }
+  .compare-view__after {
+    padding: var(--gap) 0 calc(var(--gap) + 172px);
+    position: absolute;
+    left: calc(50% + (var(--gap) / 2));
+    right: 0;
+    transition: left 0.3s ease;
+  }
+  .compare-view__controls:has(
+      .compare-view__before-button:focus,
+      .compare-view__after-button:focus
+    ) {
+    ~ .compare-view__before {
+      right: 0;
+    }
+    ~ .compare-view__after {
+      left: 0;
+    }
+  }
+  .compare-view__controls:has(.compare-view__before-button:focus) ~ .compare-view__before {
+    z-index: 2;
+  }
+  .compare-view__controls:has(.compare-view__after-button:focus) ~ .compare-view__after {
+    z-index: 2;
+  }
+}

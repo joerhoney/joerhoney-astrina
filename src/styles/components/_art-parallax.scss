@@ -1,0 +1,159 @@
+@use "sass:math";
+
+// A R T   P A R A L L A X  (src/sections/ArtParallax.js)
+//
+// Default: a still panorama you scroll sideways (no parallax), each piece at
+// its place in it (--still).
+//
+// With scroll-driven animations and no reduced-motion preference, scrolling
+// down hands off to a sideways pan and back:
+//
+//   scroll ─┬─ stage slows to a stop ──┬─ stage holds ─┬─ stage speeds up ─┬─
+//           └─ pan speeds up ──────────┴─ pan steady ──┴─ pan slows down ──┘
+//
+// Speeds change evenly through each hand-off and meet the steady part at the
+// same speed, so nothing jumps. Each piece pans at --v times the front
+// layer's speed.
+//
+// The stage is a size container, so 1cqh = 1% of the scene's height and
+// 1cqw = 1% of its width. Positions from the JS are in cqh.
+//
+// Scroll-driven animations are written with longhands on purpose: the CSS
+// minifier moves an `animation:` shorthand after `animation-timeline`, which
+// resets the timeline and makes the animation run on the clock instead.
+
+// All distances are in % of the scene's height.
+//
+// How much scrolling the stage holds still for while the scene pans.
+$hold: 360;
+// How much scrolling each hand-off takes. The hand-off starts this far
+// before the stage reaches the top of the screen.
+$ramp: 40;
+// (Where the pan ends, --pan-end, is set by the JS from the pieces. It
+// starts at 0, when the stage settles.)
+
+// Keyframe offsets: each hand-off is 2 * $ramp long (half before the stop,
+// half after), out of $hold + 2 * $ramp of scrolling.
+$hold-start-fraction: math.div(2 * $ramp, $hold + 2 * $ramp);
+$hold-start: $hold-start-fraction * 100%;
+$hold-end: 100% - $hold-start;
+// Share of the pan covered during each hand-off, chosen so the pan's speed
+// at the end of a hand-off matches its steady speed.
+$ramp-share: math.div($hold-start-fraction, 2 * (1 - $hold-start-fraction));
+// Where the pan is at each keyframe, as a share of --pan-end. It's 0 when
+// the stage settles; the first hand-off begins a little before that.
+$pan-scale: math.div(1, 1 - $ramp-share);
+$at-first: -$ramp-share * $pan-scale;
+$at-hold-end: (1 - 2 * $ramp-share) * $pan-scale;
+
+// Translate for a piece at keyframe share $k: -(--v) * pan.
+@function pan-to($k) {
+  @return calc(var(--v) * var(--pan-end) * #{-$k});
+}
+
+// Speed changes evenly across each ramp (quadratic easing), so it meets the
+// steady part at the same speed and the hand-off feels continuous.
+$ease-in-quad: cubic-bezier(0.333, 0, 0.667, 0.333);
+$ease-out-quad: cubic-bezier(0.333, 0.667, 0.667, 1);
+
+.art-parallax {
+  --stage-h: 100vh;
+
+  @supports (height: 100svh) {
+    --stage-h: 100svh;
+  }
+}
+
+.art-parallax__stage {
+  container-type: size;
+  height: var(--stage-h);
+  overflow-x: auto;
+  overflow-y: hidden;
+  position: relative;
+  scrollbar-color: var(--color3) var(--scrolltrack);
+  scrollbar-width: thin;
+}
+
+.art-parallax__piece {
+  height: calc(var(--h) * 1cqh);
+  left: calc((var(--still) + 30) * 1cqh);
+  max-width: none;
+  pointer-events: none;
+  position: absolute;
+  top: calc(var(--y) * 1cqh);
+  user-select: none;
+  width: auto;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .art-parallax {
+      --ramp: calc(var(--stage-h) * #{math.div($ramp, 100)});
+      // Tall enough for the stage to ride down through the whole pan.
+      height: calc(var(--stage-h) * #{1 + math.div($hold, 100)});
+      view-timeline-axis: block;
+      view-timeline-name: --art-parallax;
+    }
+
+    .art-parallax__stage {
+      animation-name: art-parallax-stage;
+      overflow: clip;
+    }
+
+    .art-parallax__piece {
+      animation-name: art-parallax-pan;
+      // At pan p a piece is at --x - --v * p from the left of the screen;
+      // the keyframes below supply the "- --v * p".
+      left: calc(var(--x) * 1cqh);
+    }
+
+    .art-parallax__stage,
+    .art-parallax__piece {
+      animation-duration: 1ms;
+      animation-fill-mode: both;
+      // From $ramp before the stage's top meets the screen's top, to $ramp
+      // after its bottom meets the screen's bottom.
+      animation-range-end: contain calc(100% + var(--ramp));
+      animation-range-start: contain calc(var(--ramp) * -1);
+      animation-timeline: --art-parallax;
+    }
+  }
+}
+
+// The stage rides down the section, which cancels the page scroll: as it
+// speeds up to scroll speed the stage slows to a stop on screen.
+@keyframes art-parallax-stage {
+  0% {
+    animation-timing-function: $ease-in-quad;
+    translate: 0 0;
+  }
+  #{$hold-start} {
+    animation-timing-function: linear;
+    translate: 0 var(--ramp);
+  }
+  #{$hold-end} {
+    animation-timing-function: $ease-out-quad;
+    translate: 0 calc(var(--stage-h) * #{math.div($hold, 100)} - var(--ramp));
+  }
+  100% {
+    translate: 0 calc(var(--stage-h) * #{math.div($hold, 100)});
+  }
+}
+
+@keyframes art-parallax-pan {
+  0% {
+    animation-timing-function: $ease-in-quad;
+    translate: pan-to($at-first) 0;
+  }
+  #{$hold-start} {
+    animation-timing-function: linear;
+    translate: pan-to(0) 0;
+  }
+  #{$hold-end} {
+    animation-timing-function: $ease-out-quad;
+    translate: pan-to($at-hold-end) 0;
+  }
+  100% {
+    translate: pan-to(1) 0;
+  }
+}
