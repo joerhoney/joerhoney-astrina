@@ -156,3 +156,6 @@ deno.lock
 
 # Tina generated (rebuilt by tinacms dev/build; tina-lock.json is committed)
 tina/__generated__/
+
+# Cloudflare wrangler local state
+.wrangler/
