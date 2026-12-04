@@ -1,0 +1,16 @@
+---
+import Base from "../../layouts/Base.astro";
+import Post from "../../../tina/pages/Post.jsx";
+import { all, client } from "../../lib/tina.js";
+
+export async function getStaticPaths() {
+  const posts = (await all("blog")).filter((p) => !p.draft || import.meta.env.DEV);
+  return posts.map((p) => ({ params: { slug: p._sys.filename }, props: { file: p._sys.relativePath } }));
+}
+
+const data = await client.queries.blog({ relativePath: Astro.props.file });
+const post = data.data.blog;
+---
+<Base title={post.title} description={post.description ?? undefined} image={post.image ?? undefined}>
+  <Post {...data} client:tina />
+</Base>

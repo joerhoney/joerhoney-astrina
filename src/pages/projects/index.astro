@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import PostList from "../../components/PostList.jsx";
+import { all, published } from "../../lib/tina.js";
+
+const items = published(await all("projects")).map((p) => ({
+  href: p.link,
+  title: p.title,
+  published: p.published,
+  description: p.description,
+  image: p.image,
+  imageAlt: p.imageAlt,
+}));
+const nav = { Projects: "/projects", Blog: "/blog", Dev: "/developer", Contact: "#contact" };
+---
+<Base title="Projects" description="Experiments and side projects by Joe Rhoney: 3D, animation, CSS layouts and more.">
+  <PostList heading="Projects" items={items} navItems={nav} />
+</Base>

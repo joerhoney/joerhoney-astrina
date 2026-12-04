@@ -1,8 +1,8 @@
+// M-D-YYYY. Uses UTC so a date stored as midnight UTC doesn't slip a day.
 const dateFormat = (datestring) => {
-  let date = new Date(datestring);
-  let format =
-    date.getMonth() + 1 + "-" + date.getDate() + "-" + date.getFullYear();
-  return format;
+  if (!datestring) return "";
+  const date = new Date(datestring);
+  return `${date.getUTCMonth() + 1}-${date.getUTCDate()}-${date.getUTCFullYear()}`;
 };
 
 export default dateFormat;

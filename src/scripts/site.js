@@ -30,6 +30,21 @@ function initGradientFields() {
 
 installShutter();
 
+// Links marked data-back go back in history when the visitor came from this
+// site, and otherwise follow their href.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest && event.target.closest("a[data-back]");
+  if (!link) return;
+  let sameSite = false;
+  try {
+    sameSite = new URL(document.referrer).origin === location.origin;
+  } catch (e) {}
+  if (sameSite && history.length > 1) {
+    event.preventDefault();
+    history.back();
+  }
+}, true);
+
 document.addEventListener("astro:before-swap", () => {
   stops.forEach((stop) => stop && stop());
   stops = [];

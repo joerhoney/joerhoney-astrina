@@ -1,5 +1,8 @@
 import { defineConfig } from "tinacms";
 import { page } from "./collections/page";
+import { blog } from "./collections/blog";
+import { work } from "./collections/work";
+import { projects } from "./collections/projects";
 
 export default defineConfig({
   branch:
@@ -8,5 +11,5 @@ export default defineConfig({
   token: process.env.TINA_TOKEN || "local",
   build: { outputFolder: "admin", publicFolder: "public" },
   media: { tina: { mediaRoot: "uploads", publicFolder: "public", static: false } },
-  schema: { collections: [page] },
+  schema: { collections: [page, blog, work, projects] },
 });

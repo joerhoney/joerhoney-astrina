@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import Work from "../../../tina/pages/Work.jsx";
+import { all, client } from "../../lib/tina.js";
+
+export async function getStaticPaths() {
+  const entries = (await all("work")).filter((w) => w.type !== "card");
+  return entries.map((w) => ({ params: { slug: w._sys.filename }, props: { file: w._sys.relativePath } }));
+}
+
+const data = await client.queries.work({ relativePath: Astro.props.file });
+const work = data.data.work;
+---
+<Base
+  fullTitle={`${work.title} | Work by :joe rhoney`}
+  description={work.description ?? work.summary ?? undefined}
+  image={work.ogImage ?? work.screenshot ?? undefined}
+  keywords="Joe Rhoney, Designer, Developer, Engineer, Front-End, UX, UI"
+>
+  <Work {...data} client:tina />
+</Base>
