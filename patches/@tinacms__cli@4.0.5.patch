@@ -1,0 +1,18 @@
+diff --git a/dist/index.js b/dist/index.js
+index d096a0ca38a2d808c17e481aeed4ec710c9403ae..14b6e0e59f050cfbb9cabd0ec90910fdb05b5d07 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -1205,11 +1205,11 @@ var ConfigManager = class {
+       "types.d.ts"
+     );
+     this.userQueriesAndFragmentsGlob = path6.join(
+-      this.tinaFolderPath,
++      path6.relative(process.cwd(), this.tinaFolderPath),
+       "queries/**/*.{graphql,gql}"
+     );
+     this.generatedQueriesAndFragmentsGlob = path6.join(
+-      this.generatedFolderPath,
++      path6.relative(process.cwd(), this.generatedFolderPath),
+       "*.{graphql,gql}"
+     );
+     this.generatedClientTSFilePath = path6.join(

@@ -1,0 +1,8 @@
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - better-sqlite3
+  - esbuild
+  - sharp
+
+patchedDependencies:
+  '@tinacms/cli@4.0.5': patches/@tinacms__cli@4.0.5.patch

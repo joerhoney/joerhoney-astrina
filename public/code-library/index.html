@@ -1,0 +1,299 @@
+<html>
+  <head>
+    <title>Code Library | :joe rhoney</title>
+    <style>
+      body {
+        font-family:
+          "Helvetica Neue", Helvetica, "Century Gothic", Arial, sans-serif;
+      }
+      a[target="_blank"]::after {
+        vertical-align: middle;
+        margin-left: 0.3em;
+        border: 0.15em solid currentColor;
+        border-radius: 0.3em;
+        padding-left: 0.18em;
+        content: "\2197";
+        font-weight: bold;
+        font-size: 0.75em;
+        font-family: monospace;
+        letter-spacing: 0.25em;
+        text-decoration: none;
+      }
+      h4 {
+        margin-top: 2em;
+        margin-bottom: 0;
+        font-size: 2em;
+      }
+      h5 {
+        margin-top: 2em;
+        margin-bottom: 0;
+        font-size: 1.5em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="content-body" class="content-body content">
+      <p>
+        This is my temporary (unorganized, out-dated) code library location.
+      </p>
+      <h4>CSS</h4>
+      <strong>Clamp() Alternative</strong>
+      <pre>
+.element {
+  width: max(300px, min(50vw, 600px));
+}
+/*            sm         md    lg   */
+      </pre>
+      <h4>HTML Character Codes</h4>
+      <h5>Common</h5>
+      <p>
+        <a
+          href="https://www.toptal.com/designers/htmlarrows/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Common Symbols</a
+        >
+      </p>
+      <p>
+        <a
+          href="https://en.wikipedia.org/wiki/Box-drawing_characters"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Box Drawing
+        </a>
+      </p>
+      <h5>Rare</h5>
+      <p>
+        <code>&amp;nbsp;</code> &nbsp;= ➝&nbsp;← (non‑breaking space)<br />
+        <code>&amp;#8203;</code> &nbsp;= ➝​← (zero-width space)<br />
+        <code>&amp;#8209;</code> &nbsp;= ‑(non‑breaking hyphen)<br />
+        <code>&amp;shy;</code> &nbsp;= &nbsp;(conditional hyphen)<br />
+        <code>&amp;sbquo;</code> &nbsp;= &nbsp;‚ (when normal commas aren’t
+        aloud)<br />
+        <code>&amp;#9776</code> &nbsp;= &nbsp;☰<br />
+        <code>&amp;#10005</code> &nbsp;= &nbsp;✕<br />
+        <code>&amp;times</code> &nbsp;= &nbsp;×<br />
+        <code>&amp;#10006</code> &nbsp;= &nbsp;✖<br />
+        <code>&amp;#10004</code> &nbsp;= &nbsp;✔<br />
+        <code>&amp;#9744</code> &nbsp;= &nbsp;☐<br />
+        <code>&amp;#9746</code> &nbsp;= &nbsp;☒<br />
+        <code>&amp;#9745</code> &nbsp;= &nbsp;☑<br />
+        <code>&amp;#9725</code> &nbsp;= &nbsp;◽<br />
+        <code>&amp;#9726</code> &nbsp;= &nbsp;◾<br />
+        <code>&amp;#9723</code> &nbsp;= &nbsp;◻<br />
+        <code>&amp;#9724</code> &nbsp;= &nbsp;◼<br />
+        <code>&amp;#9734</code> &nbsp;= &nbsp;☆<br />
+        <code>&amp;#9733</code> &nbsp;= &nbsp;★<br />
+        <a
+          href="http://graphemica.com/%E2%9C%A9"
+          target="_blank"
+          rel="noopener noreferrer"
+          >more stars</a
+        ><br />
+        <code>&amp;#9711</code> &nbsp;= &nbsp;◯<br />
+        <code>&amp;#9898</code> &nbsp;= &nbsp;⚪<br />
+        <code>&amp;#9899</code> &nbsp;= &nbsp;⚫<br />
+        <a
+          href="http://graphemica.com/○"
+          target="_blank"
+          rel="noopener noreferrer"
+          >more circles</a
+        ><br />
+        <code>&amp;#9698</code> &nbsp;= &nbsp;◢<br />
+        <code>&amp;#9699</code> &nbsp;= &nbsp;◣<br />
+        <code>&amp;#9700</code> &nbsp;= &nbsp;◤<br />
+        <code>&amp;#9701</code> &nbsp;= &nbsp;◥<br />
+        <a
+          href="http://graphemica.com/%E2%96%B2"
+          target="_blank"
+          rel="noopener noreferrer"
+          >more triangles</a
+        ><br />
+        <code>&amp;#11153;</code> &nbsp;= &nbsp;⮑<br />
+        <code>&amp;#8634</code> &nbsp;= &nbsp;↺<br />
+        <code>&amp;#8635</code> &nbsp;= &nbsp;↻<br />
+        <code>&amp;#9636</code> &nbsp;= &nbsp;▤<br />
+        <code>&amp;#9637</code> &nbsp;= &nbsp;▥<br />
+        <code>&amp;#9638</code> &nbsp;= &nbsp;▦<br />
+        <code>&amp;#9639</code> &nbsp;= &nbsp;▧<br />
+        <code>&amp;#9640</code> &nbsp;= &nbsp;▨<br />
+        <code>&amp;#9641</code> &nbsp;= &nbsp;▩<br />
+        <code>&amp;#9851</code> &nbsp;= &nbsp;♻<br />
+        <code>&amp;#9852</code> &nbsp;= &nbsp;♼<br />
+        <a
+          href="http://graphemica.com/%E2%99%B2"
+          target="_blank"
+          rel="noopener noreferrer"
+          >more recycle symbols</a
+        >
+      </p>
+      <p>
+        <a
+          href="https://www.ee.ucl.ac.uk/~mflanaga/java/HTMLandASCIItableC1.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          >A more all-inclusive list</a
+        >
+      </p>
+      <h4>Counting in Multiples</h4>
+      <ol>
+        <li>Single</li>
+        <li>Double</li>
+        <li>Triple</li>
+        <li>Quadruple</li>
+        <li>Quintuple/Pentuple</li>
+        <li>Sextuple/Hextuple</li>
+        <li>Septuple</li>
+        <li>Octuple</li>
+        <li>Nonuple</li>
+        <li>Decuple</li>
+        <li>Hendecuple/Undecuple</li>
+        <li>Duodecuple</li>
+        <li>Tredecuple</li>
+        <li>Quattuordecuple</li>
+        <li>Quindecuple</li>
+        <li>Sexdecuple</li>
+        <li>Septendecuple</li>
+        <li>Octodecuple</li>
+        <li>Novemdecuple</li>
+        <li>Viguple</li>
+      </ol>
+      <h4>Web Font Sets</h4>
+      <div
+        style="
+          font-family:
+            &quot;Comic Sans MS&quot;, &quot;Marker Felt&quot;, Arial,
+            sans-serif;
+        "
+      >
+        "Comic Sans MS","Marker Felt",Arial,sans-serif
+      </div>
+      <br />
+      <div
+        style="
+          font-family: &quot;Gill Sans&quot;, &quot;Segoe UI&quot;, sans-serif;
+        "
+      >
+        "Gill Sans","Segoe UI",sans-serif
+      </div>
+      <br />
+      <div
+        style="
+          font-family:
+            &quot;Helvetica Neue&quot;, Helvetica, &quot;Century Gothic&quot;,
+            Arial, sans-serif;
+        "
+      >
+        "Helvetica Neue",Helvetica,"Century Gothic",Arial,sans-serif
+      </div>
+      <br />
+      <div
+        style="
+          font-family:
+            &quot;Myriad Pro&quot;, &quot;Myriad&quot;, &quot;Segoe UI&quot;,
+            Segoe, sans-serif;
+        "
+      >
+        "Myriad Pro","Myriad","Segoe UI",Segoe,sans-serif
+      </div>
+      <p>
+        <a href="https://modernfontstacks.com" target="_blank">More</a>
+      </p>
+      <h4>Video</h4>
+      <code>blob &roarr; m3u8 &roarr; VLC</code>
+      <h4>WordPress Admin UI Color Classes</h4>
+      <div style="padding: 1rem; border: 1px solid #eee">
+        <p>wp-ui-core (wrapper, required)</p>
+        <ul>
+          <li style="list-style-type: none">
+            <ul>
+              <li style="color: #222">wp-ui-secondary (?)</li>
+            </ul>
+          </li>
+        </ul>
+        <ul>
+          <li style="list-style-type: none">
+            <ul>
+              <li style="color: #333">wp-ui-primary</li>
+            </ul>
+          </li>
+        </ul>
+        <ul>
+          <li style="list-style-type: none">
+            <ul>
+              <li style="color: #0073aa">wp-ui-notification</li>
+            </ul>
+          </li>
+        </ul>
+        <ul>
+          <li style="color: #00a0d2">wp-ui-hightlight</li>
+        </ul>
+      </div>
+
+      <h4>Useful WordPress Plugins</h4>
+      <p>
+        <strong>Excerpt Editor<br /> </strong>Add or edit excerpts for Posts and
+        Pages.
+      </p>
+      <p>
+        <strong>Facebook Page Publish 2<br /> </strong>Publishes your posts on
+        the wall of a Facebook profile or page.
+      </p>
+      <p>
+        <strong>Theme File Duplicator<br /> </strong>Clone template files from
+        the WP backend. Go to Appearance -&gt; Add Page Template
+      </p>
+      <p>
+        <a href="https://wordpress.org/plugins/plugin-check/">
+          <strong>Plugin Check (PCP) <br /> </strong>Check that your plugin is
+          ready to publish</a
+        >
+      </p>
+
+      <h4>TinaCMS Commands</h4>
+      <p>
+        <strong>Clear cache on your local system:</strong>
+        <code>rm -rf .tina/__generated__</code>
+      </p>
+
+      <h4>Google Analytics</h4>
+      <p>Google recommends placing their analytics code as follows:</p>
+      <p>
+        <strong>General “site-wide” analytics code:</strong
+        >&nbsp;<code>&lt;head&gt;</code>&nbsp;here&nbsp;<code
+          >&lt;/head&gt;</code
+        >
+      </p>
+      <p>
+        <strong>Conversion tracking code:</strong
+        >&nbsp;<code>&lt;body&gt;</code>&nbsp;(other
+        content…)&nbsp;here&nbsp;<code>&lt;/body&gt;</code>
+      </p>
+
+      <h4>Useful Commands</h4>
+      <p>
+        <strong>Clear cache on your local system:</strong>
+        <code>sudo dscacheutil -flushchache</code>
+      </p>
+      <p>
+        <strong>Check what IP address a domain name is resolving to:</strong>
+        <code>ping domain.name</code>
+      </p>
+
+      <h4>Embeds</h4>
+      <p>
+        <a href="https://stackoverflow.com/users/1383937/joe-rhoney"
+          ><br />
+          <img
+            decoding="async"
+            title="profile for Joe Rhoney at Stack Overflow, Q&amp;A for professional and enthusiast programmers"
+            src="https://stackoverflow.com/users/flair/1383937.png?theme=clean"
+            alt="profile for Joe Rhoney at Stack Overflow, Q&amp;A for professional and enthusiast programmers"
+            width="208"
+            height="58"
+          /><br />
+        </a>
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PageSpeed Studio</title>
+<style>
+:root{--bg:#0a0d13;--panel:#121722;--p2:#1a2231;--line:#252e40;--tx:#e6e9f0;--mut:#8791a5;--acc:#7cf5c8;--good:#3ddc97;--warn:#ffb84d;--bad:#ff5d73;--mono:ui-monospace,Menlo,Consolas,monospace}
+:root.light{--bg:#f3efe6;--panel:#fffdf8;--p2:#efe9dc;--line:#dbd3c1;--tx:#1d1f24;--mut:#6a6f7a;--acc:#087a57;--good:#0a9a62;--warn:#c27a00;--bad:#d1293d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--acc) 12%,transparent),transparent),var(--bg);color:var(--tx);font:14px/1.45 system-ui,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{font:700 18px var(--mono);letter-spacing:-.5px}.logo span{color:var(--acc)}.sp{flex:1}
+nav{display:flex;gap:4px}button,select,input,textarea{font:inherit;color:var(--tx);background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}button.on,button.pri{background:var(--acc);color:#06130e;border-color:var(--acc);font-weight:600}
+.wrap{display:grid;grid-template-columns:330px 1fr;gap:18px;padding:18px 20px;max-width:1500px;margin:auto}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+h3{margin:0 0 10px;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--mut)}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px}textarea,input[type=password],input[type=number],select{width:100%}
+.row{display:flex;gap:8px;align-items:end;margin-top:8px}.row>*{flex:1}.chk label{display:inline-flex;gap:4px;margin:2px 8px 2px 0;color:var(--tx)}
+.job{margin-top:8px;font-size:12px}.bar{height:4px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.job.error small{color:var(--bad)}small,.mut{color:var(--mut)}
+.item{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:12px}.item.cur{color:var(--acc)}
+.item .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item button{padding:1px 6px;font-size:11px}
+.pill{font:700 12px var(--mono);padding:2px 7px;border-radius:6px;border:1px solid currentColor}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.gauges{display:flex;gap:18px;flex-wrap:wrap}.gauge{text-align:center;width:104px;font-size:12px;color:var(--mut)}
+.gt{fill:none;stroke:var(--line);stroke-width:9}.gf{fill:none;stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 5px currentColor)}.gn{font:700 26px var(--mono)}
+.m6{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.m{border:1px solid var(--line);border-left:4px solid currentColor;border-radius:10px;padding:8px 10px;background:var(--p2)}.m span{display:block;font-size:11px;color:var(--mut)}.m b{font:600 20px var(--mono)}
+.film{display:flex;gap:6px;overflow-x:auto}.film img{height:120px;border:1px solid var(--line);border-radius:6px}.final{height:260px;border-radius:8px;border:1px solid var(--line)}
+details.au{border-top:1px solid var(--line)}details.au summary{cursor:pointer;padding:8px 0;display:flex;gap:10px;align-items:center}details.au summary em{color:var(--mut);font-style:normal;font-size:12px}
+.dot{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}.ab{padding:0 0 10px 19px;color:var(--mut);font-size:13px}.ab a{color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:12px}td,th{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line);max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chart{width:100%;max-width:720px}.grid{stroke:var(--line)}.ax{fill:var(--mut);font:10px var(--mono)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ad{border:1px dashed var(--line);border-radius:10px;padding:14px;margin-bottom:14px;text-align:center;color:var(--mut)}
+.drop{margin-top:8px;font-size:12px;color:var(--mut)}body.drag{outline:3px dashed var(--acc);outline-offset:-8px}
+#toast{position:fixed;bottom:18px;right:18px;background:var(--p2);border:1px solid var(--acc);padding:10px 14px;border-radius:10px;display:none;max-width:360px;z-index:9}
+</style></head><body>
+<header><div class="logo">PageSpeed<span>/Studio</span></div>
+<nav id="tabs"></nav><div class="sp"></div>
+<button data-act="csv">Export CSV</button><button data-act="theme" title="Toggle light/dark">◐</button></header>
+<div class="wrap"><aside>
+<section class="card"><h3>Run checks</h3>
+<label>URLs (one per line)</label><textarea id="urls" rows="4" placeholder="https://example.com"></textarea>
+<div class="row"><div><label>Strategy</label><select id="strat"><option value="mobile">mobile</option><option value="desktop">desktop</option><option value="both">both</option></select></div>
+<div><label>Runs per URL (1-5)</label><input id="runs" type="number" min="1" max="5" value="1"></div></div>
+<label>Categories</label><div id="cats" class="chk"></div>
+<label>PSI API key (optional; kept in this browser's localStorage only)</label><input id="key" type="password" autocomplete="off">
+<div class="row"><button class="pri" data-act="run">Run</button><button data-act="stop">Stop</button></div><div id="jobs"></div></section>
+<section class="card"><h3>Save folder</h3><div id="folder" class="mut"></div>
+<div class="row"><button data-act="pick">Choose folder</button><button data-act="folder">Load history</button></div></section>
+<section class="card"><h3>Open saved JSON</h3><button data-act="open">Open files…</button> <span class="drop">or drop files anywhere</span>
+<input type="file" id="file" multiple accept=".json,application/json" hidden></section>
+<section class="card"><h3>Loaded reports (<span id="cnt">0</span>)</h3><div id="lib"></div></section>
+</aside><main><div id="adslot" class="ad" hidden>Sponsor / ad slot</div><div id="main"></div></main></div>
+<div id="toast"></div>
+<script>
+/* ===================== CONFIG ===================== */
+const CONFIG={
+ api:'https://www.googleapis.com/pagespeedonline/v5/runPagespeed',
+ delayMs:1500, timeoutMs:120000, maxRuns:5,
+ adSlot:false,                      // true shows the sponsor/ad container
+ keyStore:'psiStudio.apiKey', themeStore:'psiStudio.theme',
+ cats:{performance:'Performance',accessibility:'Accessibility','best-practices':'Best Practices',seo:'SEO'},
+ catColors:{performance:'#7cf5c8',accessibility:'#6ea8ff',"best-practices":'#ffb84d',seo:'#d58bff'},
+ band:{good:90,warn:50},            // score >= good => green, >= warn => amber
+ metrics:[ // lab metrics: audit id, key, label, good/poor thresholds (poor = above this)
+  {id:'first-contentful-paint',key:'fcp',label:'FCP',good:1800,poor:3000,unit:'ms'},
+  {id:'largest-contentful-paint',key:'lcp',label:'LCP',good:2500,poor:4000,unit:'ms'},
+  {id:'total-blocking-time',key:'tbt',label:'TBT',good:200,poor:600,unit:'ms'},
+  {id:'cumulative-layout-shift',key:'cls',label:'CLS',good:.1,poor:.25,unit:''},
+  {id:'speed-index',key:'si',label:'Speed Index',good:3400,poor:5800,unit:'ms'},
+  {id:'interaction-to-next-paint',key:'inp',label:'INP',good:200,poor:500,unit:'ms'}],
+ field:[ // CrUX field metrics from loadingExperience (CLS percentile is x100)
+  {id:'LARGEST_CONTENTFUL_PAINT_MS',label:'LCP',good:2500,poor:4000,unit:'ms'},
+  {id:'INTERACTION_TO_NEXT_PAINT',label:'INP',good:200,poor:500,unit:'ms'},
+  {id:'CUMULATIVE_LAYOUT_SHIFT_SCORE',label:'CLS',good:.1,poor:.25,unit:'',div:100},
+  {id:'FIRST_CONTENTFUL_PAINT_MS',label:'FCP',good:1800,poor:3000,unit:'ms'},
+  {id:'EXPERIMENTAL_TIME_TO_FIRST_BYTE',label:'TTFB',good:800,poor:1800,unit:'ms'}],
+ csvCols:['url','date','strategy','performance','accessibility','best-practices','seo','fcp','lcp','tbt','cls','si','inp','file'],
+ fileName:(slug,strat,d,run)=>{const p=n=>String(n).padStart(2,'0');
+  return `psi-${slug}-${strat}-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${run?'-r'+run:''}.json`}
+};
+
+/* ===================== STATE ===================== */
+const S={reports:[],view:'report',cur:null,cmpA:null,cmpB:null,histKey:'',dir:null,jobs:[],running:false,stop:false};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const band=s=>s>=CONFIG.band.good?'good':s>=CONFIG.band.warn?'warn':'bad';
+const rate=(v,d)=>v<=d.good?'good':v<=d.poor?'warn':'bad';
+const fmt=(v,d)=>v==null?'—':d.unit==='ms'?(v>=1000?(v/1000).toFixed(2)+' s':Math.round(v)+' ms'):String(Math.round(v*1000)/1000);
+const fd=i=>i?new Date(i).toLocaleString([],{dateStyle:'medium',timeStyle:'short'}):'—';
+const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:Math.round((s[m-1]+s[m])/2)};
+const toast=(t)=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',4500)};
+const slug=u=>{try{const x=new URL(u);return (x.hostname+(x.pathname==='/'?'':x.pathname)).replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase().slice(0,60)}catch(e){return 'url'}};
+const keyOf=r=>r.url+'|'+r.strategy;
+
+/* ===================== API ===================== */
+async function psiRun(url,strategy,cats,key){
+ const p=new URLSearchParams({url,strategy});
+ cats.forEach(c=>p.append('category',c.toUpperCase().replace('-','_')));
+ if(key)p.set('key',key);
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),CONFIG.timeoutMs);
+ try{
+  const r=await fetch(CONFIG.api+'?'+p,{signal:ac.signal});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const m=(j.error&&j.error.message)||r.statusText;
+   const e=new Error(r.status===429?'Quota exceeded (429). Add an API key or wait a bit.':r.status===400?'Invalid URL or request: '+m:'HTTP '+r.status+': '+m);e.code=r.status;throw e}
+  return j;
+ }catch(e){if(e.name==='AbortError')throw new Error('Timed out after '+CONFIG.timeoutMs/1000+'s');
+  if(e instanceof TypeError)throw new Error('Network error (offline or blocked): '+e.message);throw e}
+ finally{clearTimeout(t)}
+}
+
+/* ===================== STORAGE ===================== */
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('psiStudio',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function kvGet(k){try{const d=await idb();return await new Promise(ok=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function kvSet(k,v){try{const d=await idb();return await new Promise(ok=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=ok;t.onerror=ok})}catch(e){}}
+async function dirReady(ask){ // true if we may write to the saved folder
+ if(!S.dir)return false;const o={mode:'readwrite'};
+ try{if(await S.dir.queryPermission(o)==='granted')return true;return !!ask&&await S.dir.requestPermission(o)==='granted'}catch(e){return false}}
+async function pickFolder(){
+ if(!window.showDirectoryPicker)return toast('Folder access is not supported here; results will download instead.');
+ try{S.dir=await showDirectoryPicker({id:'psi-studio',mode:'readwrite'});await kvSet('dir',S.dir);renderFolder()}catch(e){}}
+async function restoreFolder(){if(window.showDirectoryPicker){const h=await kvGet('dir');if(h)S.dir=h}renderFolder()}
+async function saveFile(name,text){ // folder if possible, else normal download
+ if(await dirReady(true)){const f=await S.dir.getFileHandle(name,{create:true});const w=await f.createWritable();await w.write(text);await w.close();return 'folder'}
+ download(name,text,'application/json');return 'download'}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+async function loadFolder(){
+ if(!S.dir)return toast('Choose a save folder first.');
+ if(!await dirReady(true))return toast('Folder permission was not granted.');
+ let n=0;for await(const [name,h] of S.dir.entries()){if(h.kind==='file'&&/\.json$/i.test(name)){addText(name,await(await h.getFile()).text());n++}}
+ toast('Scanned '+n+' JSON file(s).');renderAll()}
+async function readFiles(files){for(const f of files)addText(f.name,await f.text());renderAll()}
+
+/* ===================== PARSING ===================== */
+function parseReport(text,name){ // accepts PSI API JSON or a bare Lighthouse result; returns null if unusable
+ let j;try{j=JSON.parse(text)}catch(e){return null}
+ const lr=j&&(j.lighthouseResult||(j.audits&&j.categories?j:null));if(!lr)return null;
+ const au=lr.audits||{},cs=lr.categories||{},scores={},m={};
+ for(const k in CONFIG.cats){const c=cs[k];scores[k]=c&&typeof c.score==='number'?Math.round(c.score*100):null}
+ CONFIG.metrics.forEach(d=>{const a=au[d.id];m[d.key]=a&&typeof a.numericValue==='number'?a.numericValue:null});
+ const url=lr.finalUrl||lr.requestedUrl||j.id||name;
+ const date=lr.fetchTime||j.analysisUTCTimestamp||'';
+ const strategy=(lr.configSettings&&lr.configSettings.formFactor)||j.strategy||'unknown';
+ return{id:name+'|'+date,name,j,lr,url,date,strategy,scores,m};
+}
+function addText(name,text){
+ const r=parseReport(text,name);if(!r){toast('Skipped '+name+': not a PageSpeed/Lighthouse JSON');return null}
+ S.reports=S.reports.filter(x=>x.id!==r.id);S.reports.push(r);
+ S.reports.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ if(!S.cur)S.cur=r.id;return r}
+function splitAudits(r){ // -> {opp,diag,pass}
+ const refs={},cs=r.lr.categories||{};
+ for(const k in cs)(cs[k].auditRefs||[]).forEach(a=>{if(a.group==='metrics'||a.group==='hidden')return;(refs[a.id]=refs[a.id]||[]).push(k)});
+ const opp=[],diag=[],pass=[];
+ for(const id in r.lr.audits||{}){const a=r.lr.audits[id],sm=a.scoreDisplayMode;
+  if(!refs[id]||['notApplicable','manual','informative'].includes(sm))continue;
+  const sav=(a.details&&a.details.overallSavingsMs)||0,it={a,tag:refs[id][0],sav};
+  if(typeof a.score==='number'&&a.score>=.9)pass.push(it);else if(sav>0)opp.push(it);else diag.push(it)}
+ opp.sort((x,y)=>y.sav-x.sav);diag.sort((x,y)=>(x.a.score??-1)-(y.a.score??-1));return{opp,diag,pass}}
+const shot=r=>{const a=r.lr.audits||{},f=a['final-screenshot'];return f&&f.details&&f.details.data};
+const film=r=>{const a=(r.lr.audits||{})['screenshot-thumbnails'];return(a&&a.details&&a.details.items)||[]};
+
+/* ===================== UI COMPONENTS ===================== */
+function gauge(s,label){const c=2*Math.PI*40,col=s==null?'var(--mut)':'var(--'+band(s)+')';
+ return`<div class="gauge"><svg viewBox="0 0 100 100" style="color:${col}"><circle cx="50" cy="50" r="40" class="gt"/><circle cx="50" cy="50" r="40" class="gf" stroke="${col}" stroke-dasharray="${c}" stroke-dashoffset="${s==null?c:c*(1-s/100)}" transform="rotate(-90 50 50)"/><text x="50" y="58" text-anchor="middle" class="gn" fill="${col}">${s==null?'–':s}</text></svg>${esc(label)}</div>`}
+const metricCard=(l,v,r)=>`<div class="m ${r||''}"><span>${esc(l)}</span><b style="color:var(--tx)">${v}</b></div>`;
+const mdLite=s=>esc(s).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/`([^`]+)`/g,'<code>$1</code>');
+function cell(v){if(v==null)return'';if(typeof v==='number')return Math.round(v*100)/100;if(typeof v==='object')return esc(v.url||v.snippet||v.selector||v.value||'');return esc(String(v).slice(0,160))}
+function auditTable(d){if(!d||!d.items||!d.items.length||!d.headings)return'';
+ const hs=d.headings.filter(h=>h.key).slice(0,5);if(!hs.length)return'';
+ return`<table><tr>${hs.map(h=>`<th>${esc(typeof h.label==='string'?h.label:h.key)}</th>`).join('')}</tr>${d.items.slice(0,8).map(i=>`<tr>${hs.map(h=>`<td>${cell(i[h.key])}</td>`).join('')}</tr>`).join('')}</table>`}
+function auditItem(x){const a=x.a,c=a.score==null?'warn':a.score>=.9?'good':a.score>=.5?'warn':'bad';
+ return`<details class="au"><summary><span class="dot ${c}"></span><span style="flex:1">${esc(a.title)}</span><em>${esc(a.displayValue||'')}</em>${x.sav?`<b class="warn">−${(x.sav/1000).toFixed(2)} s</b>`:''}</summary><div class="ab">${mdLite(a.description||'')}${auditTable(a.details)}</div></details>`}
+function trendSVG(rows){const W=640,H=220,p=32,n=rows.length;
+ const x=i=>n<2?W/2:p+i*(W-2*p)/(n-1),y=v=>H-p-(H-2*p)*v/100;let g='';
+ [0,50,90,100].forEach(v=>g+=`<line x1="${p}" x2="${W-p}" y1="${y(v)}" y2="${y(v)}" class="grid"/><text x="4" y="${y(v)+3}" class="ax">${v}</text>`);
+ for(const k in CONFIG.cats){const pts=rows.map((r,i)=>r.scores[k]==null?null:[x(i),y(r.scores[k]),r.scores[k],r.date]).filter(Boolean);if(!pts.length)continue;const col=CONFIG.catColors[k];
+  g+=`<polyline fill="none" stroke="${col}" stroke-width="2" points="${pts.map(q=>q[0]+','+q[1]).join(' ')}"/>`+pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="${col}"><title>${CONFIG.cats[k]} ${q[2]} · ${fd(q[3])}</title></circle>`).join('')}
+ rows.forEach((r,i)=>g+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" class="ax">${r.date?new Date(r.date).toLocaleDateString([],{month:'short',day:'numeric'}):'?'}</text>`);
+ const lg=Object.keys(CONFIG.cats).map(k=>`<span style="color:${CONFIG.catColors[k]}">● ${CONFIG.cats[k]}</span>`).join(' &nbsp; ');
+ return`<svg viewBox="0 0 ${W} ${H}" class="chart">${g}</svg><div class="mut">${lg}</div>`}
+const delta=(a,b,low,d)=>{if(a==null||b==null)return'—';const x=b-a;if(!x)return'0';
+ return`<span class="${(x<0)===low?'good':'bad'}">${x>0?'+':'−'}${d?fmt(Math.abs(x),d):Math.abs(x)}</span>`};
+
+/* ===================== VIEWS ===================== */
+const empty=t=>`<div class="card mut">${t}</div>`;
+const byId=id=>S.reports.find(r=>r.id===id);
+function viewReport(){const r=byId(S.cur);if(!r)return empty('Run a check or open saved JSON, then pick a report from the list.');
+ const sp=splitAudits(r),j=r.j,fx=j.loadingExperience&&j.loadingExperience.metrics?j.loadingExperience:(j.originLoadingExperience&&j.originLoadingExperience.metrics?j.originLoadingExperience:null);
+ const origin=fx&&fx!==j.loadingExperience||(fx&&fx.origin_fallback);
+ const sc=shot(r),fl=film(r),warns=(r.lr.runWarnings||[]).map(w=>`<div class="warn">⚠ ${esc(w)}</div>`).join('');
+ return`<div class="card"><h3>${esc(r.strategy)} · ${fd(r.date)} · Lighthouse ${esc(r.lr.lighthouseVersion||'?')}</h3><div style="font:600 16px var(--mono);word-break:break-all">${esc(r.url)}</div>${warns}
+ <div class="gauges" style="margin-top:12px">${Object.keys(CONFIG.cats).map(k=>gauge(r.scores[k],CONFIG.cats[k])).join('')}</div></div>
+ <div class="card"><h3>Lab metrics</h3><div class="m6">${CONFIG.metrics.map(d=>r.m[d.key]==null?'':metricCard(d.label,fmt(r.m[d.key],d),rate(r.m[d.key],d))).join('')}</div></div>
+ <div class="card"><h3>Field data (CrUX)${fx?' · '+(origin?'origin-level':'page-level'):''}</h3>${fx?`<div class="m6">${CONFIG.field.map(d=>{const m=fx.metrics[d.id];if(!m)return'';const v=m.percentile/(d.div||1);return metricCard(d.label+' p75',fmt(v,d),{FAST:'good',AVERAGE:'warn',SLOW:'bad'}[m.category]||rate(v,d))}).join('')}</div>`:'<span class="mut">No field data in this report.</span>'}</div>
+ ${sc||fl.length?`<div class="card"><h3>Rendering</h3><div class="two"><div>${sc?`<img class="final" src="${esc(sc)}">`:''}</div><div class="film">${fl.map(f=>`<div><img src="${esc(f.data)}"><div class="mut">${Math.round(f.timing||0)} ms</div></div>`).join('')}</div></div></div>`:''}
+ <div class="card"><h3>Opportunities (${sp.opp.length})</h3>${sp.opp.map(auditItem).join('')||'<span class="mut">None found.</span>'}</div>
+ <div class="card"><h3>Diagnostics (${sp.diag.length})</h3>${sp.diag.map(x=>auditItem(x)).join('')||'<span class="mut">None found.</span>'}</div>
+ <details class="card"><summary class="mut">Passed audits (${sp.pass.length})</summary>${sp.pass.map(auditItem).join('')}</details>`}
+function viewCompare(){if(S.reports.length<2)return empty('Load at least two reports to compare.');
+ const opts=id=>S.reports.map(r=>`<option value="${esc(r.id)}"${r.id===id?' selected':''}>${esc(r.url.replace(/^https?:\/\//,''))} · ${r.strategy} · ${fd(r.date)}</option>`).join('');
+ const a=byId(S.cmpA)||S.reports[1],b=byId(S.cmpB)||S.reports[0];
+ const rows=Object.keys(CONFIG.cats).map(k=>`<tr><td>${CONFIG.cats[k]}</td><td>${a.scores[k]??'—'}</td><td>${b.scores[k]??'—'}</td><td>${delta(a.scores[k],b.scores[k],false)}</td></tr>`).join('')
+  +CONFIG.metrics.map(d=>`<tr><td>${d.label}</td><td>${fmt(a.m[d.key],d)}</td><td>${fmt(b.m[d.key],d)}</td><td>${delta(a.m[d.key],b.m[d.key],true,d)}</td></tr>`).join('');
+ return`<div class="card"><h3>Compare (before → after)</h3><div class="two"><div><label>Before</label><select data-chg="cmpA">${opts(a.id)}</select></div><div><label>After</label><select data-chg="cmpB">${opts(b.id)}</select></div></div>
+ <table style="margin-top:12px"><tr><th>Item</th><th>Before</th><th>After</th><th>Change</th></tr>${rows}</table>
+ <div class="two" style="margin-top:12px">${[a,b].map(r=>shot(r)?`<img class="final" src="${esc(shot(r))}">`:'<span class="mut">no screenshot</span>').join('')}</div></div>`}
+function viewHistory(){const keys=[...new Set(S.reports.map(keyOf))];if(!keys.length)return empty('No reports loaded.');
+ const k=keys.includes(S.histKey)?S.histKey:keys[0],rows=S.reports.filter(r=>keyOf(r)===k).slice().reverse();
+ return`<div class="card"><h3>Score history</h3><select data-chg="histKey">${keys.map(x=>`<option value="${esc(x)}"${x===k?' selected':''}>${esc(x.replace('|',' · '))}</option>`).join('')}</select>
+ <div style="margin-top:12px">${rows.length<2?'<p class="mut">Only one report for this URL/strategy so far; the trend appears once there are two or more.</p>':''}${trendSVG(rows)}</div>
+ <table style="margin-top:12px"><tr><th>Date</th>${Object.values(CONFIG.cats).map(c=>`<th>${c}</th>`).join('')}<th>LCP</th><th>TBT</th><th>CLS</th></tr>${rows.slice().reverse().map(r=>`<tr><td>${fd(r.date)}</td>${Object.keys(CONFIG.cats).map(c=>`<td>${r.scores[c]??'—'}</td>`).join('')}<td>${fmt(r.m.lcp,CONFIG.metrics[1])}</td><td>${fmt(r.m.tbt,CONFIG.metrics[2])}</td><td>${fmt(r.m.cls,CONFIG.metrics[3])}</td></tr>`).join('')}</table></div>`}
+const VIEWS={report:['Report',viewReport],compare:['Compare',viewCompare],history:['History',viewHistory]};
+function renderTabs(){$('tabs').innerHTML=Object.keys(VIEWS).map(k=>`<button data-act="tab" data-id="${k}" class="${S.view===k?'on':''}">${VIEWS[k][0]}</button>`).join('')}
+function renderLib(){$('cnt').textContent=S.reports.length;
+ $('lib').innerHTML=S.reports.map(r=>{const s=r.scores.performance??Object.values(r.scores).find(v=>v!=null);
+  return`<div class="item ${r.id===S.cur?'cur':''}"><span class="pill ${s==null?'':band(s)}">${s??'–'}</span><span class="t" title="${esc(r.name)}">${esc(r.url.replace(/^https?:\/\//,''))}<br><small>${r.strategy} · ${fd(r.date)}</small></span><button data-act="view" data-id="${esc(r.id)}">View</button><button data-act="rm" data-id="${esc(r.id)}">×</button></div>`}).join('')||'<span class="mut">Nothing loaded yet.</span>'}
+async function renderFolder(){let t='No folder chosen — results download as files.';
+ if(S.dir){t='📁 <b>'+esc(S.dir.name)+'</b>'+(await dirReady(false)?'':' <small>(click Load history or Run to re-authorize)</small>')}$('folder').innerHTML=t}
+function renderJobs(){$('jobs').innerHTML=S.jobs.map(j=>`<div class="job ${j.status}"><div>${esc(j.label)} · ${j.strategy}</div><div class="bar"><i style="width:${j.pct||0}%"></i></div><small>${esc(j.msg||'')}</small></div>`).join('')}
+function renderMain(){renderTabs();$('main').innerHTML=VIEWS[S.view][1]()}
+function renderAll(){renderLib();renderMain()}
+
+/* ===================== EVENTS ===================== */
+async function runAll(){
+ if(S.running)return;
+ const urls=[...new Set($('urls').value.split('\n').map(s=>s.trim()).filter(Boolean))];
+ const cats=[...document.querySelectorAll('#cats input:checked')].map(i=>i.value);
+ if(!urls.length)return toast('Enter at least one URL.');if(!cats.length)return toast('Pick at least one category.');
+ const runs=Math.min(CONFIG.maxRuns,Math.max(1,parseInt($('runs').value)||1)),sv=$('strat').value,strats=sv==='both'?['mobile','desktop']:[sv];
+ const key=$('key').value.trim();try{key?localStorage.setItem(CONFIG.keyStore,key):localStorage.removeItem(CONFIG.keyStore)}catch(e){}
+ await dirReady(true); // ask for folder permission while we still have a click gesture
+ S.jobs=[];urls.forEach(u=>{let url=/^https?:\/\//i.test(u)?u:'https://'+u,ok=true;try{new URL(url)}catch(e){ok=false}
+  strats.forEach(s=>S.jobs.push({url,label:u,strategy:s,status:ok?'wait':'error',msg:ok?'queued':'Invalid URL',pct:0,scores:[]}))});
+ S.running=true;S.stop=false;renderJobs();
+ const main=cats.includes('performance')?'performance':cats[0];
+ for(const job of S.jobs){if(job.status==='error')continue;
+  for(let n=1;n<=runs;n++){if(S.stop){job.msg='stopped';break}
+   job.status='run';job.msg=`running ${n}/${runs}…`;job.pct=(n-1)/runs*100;renderJobs();
+   try{const j=await psiRun(job.url,job.strategy,cats,key),text=JSON.stringify(j);
+    const name=CONFIG.fileName(slug(job.url),job.strategy,new Date(),runs>1?n:0);
+    const how=await saveFile(name,text);const rep=addText(name,text);if(rep&&rep.scores[main]!=null)job.scores.push(rep.scores[main]);
+    job.pct=n/runs*100;job.status='done';
+    job.msg=(job.scores.length?`${main} ${runs>1?'median '+med(job.scores)+' ('+job.scores.join(', ')+')':job.scores[0]}`:'done')+' · saved '+(how==='folder'?'to folder':'via download');
+    renderAll();renderJobs();if(n<runs||true)await sleep(CONFIG.delayMs)
+   }catch(e){job.status='error';job.msg=e.message;if(e.code===429)S.stop=true;break}}
+  if(S.stop&&job.status!=='done'&&job.status!=='error')job.status='error'}
+ S.running=false;S.jobs.forEach(j=>{if(j.status==='wait'){j.status='error';j.msg='skipped'}});renderJobs();
+ if(S.reports.length&&!byId(S.cur))S.cur=S.reports[0].id;renderAll()}
+function exportCsv(){if(!S.reports.length)return toast('No reports loaded.');
+ const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const rows=S.reports.map(r=>CONFIG.csvCols.map(c=>c==='url'?r.url:c==='date'?r.date:c==='strategy'?r.strategy:c==='file'?r.name:c in r.scores?r.scores[c]:r.m[c]).map(q).join(','));
+ download('psi-summary-'+new Date().toISOString().slice(0,10)+'.csv',[CONFIG.csvCols.join(','),...rows].join('\n'),'text/csv')}
+const ACTIONS={ // add a button: <button data-act="name"> + one entry here
+ run:runAll,stop:()=>{S.stop=true},pick:pickFolder,folder:loadFolder,csv:exportCsv,
+ open:()=>$('file').click(),
+ tab:id=>{S.view=id;renderMain();renderTabs()},
+ view:id=>{S.cur=id;S.view='report';renderAll()},
+ rm:id=>{S.reports=S.reports.filter(r=>r.id!==id);if(S.cur===id)S.cur=S.reports[0]&&S.reports[0].id;renderAll()},
+ theme:()=>{const l=document.documentElement.classList.toggle('light');try{localStorage.setItem(CONFIG.themeStore,l?'light':'dark')}catch(e){}}
+};
+const CHANGE={cmpA:v=>S.cmpA=v,cmpB:v=>S.cmpB=v,histKey:v=>S.histKey=v};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)ACTIONS[b.dataset.act](b.dataset.id,b)});
+document.addEventListener('change',e=>{const k=e.target.dataset.chg;if(k){CHANGE[k](e.target.value);renderMain()}});
+$('file').addEventListener('change',e=>{readFiles(e.target.files);e.target.value=''});
+['dragenter','dragover'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();document.body.classList.add('drag')}));
+['dragleave','drop'].forEach(t=>document.addEventListener(t,e=>{e.preventDefault();document.body.classList.remove('drag')}));
+document.addEventListener('drop',e=>readFiles([...e.dataTransfer.files].filter(f=>/\.json$/i.test(f.name))));
+(function init(){
+ $('cats').innerHTML=Object.keys(CONFIG.cats).map(k=>`<label><input type="checkbox" value="${k}" checked>${CONFIG.cats[k]}</label>`).join('');
+ try{$('key').value=localStorage.getItem(CONFIG.keyStore)||'';if(localStorage.getItem(CONFIG.themeStore)==='light')document.documentElement.classList.add('light')}catch(e){}
+ $('adslot').hidden=!CONFIG.adSlot;restoreFolder();renderAll()})();
+</script></body></html>
