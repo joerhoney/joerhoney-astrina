@@ -6,7 +6,7 @@ blocks:
     _template: simpleHero
   - heading: ¯\_(ツ)_/¯
     body: |
-      Sorry, that page doesn't live here. Please try the navigation menu at the top-left. Otherwise, you may have been looking for one of these pages, maybe: 
+      Sorry, that page doesn't live here. Please try the navigation menu at the top-left. Otherwise, you may have been looking for one of these pages:
     buttons:
       - label: Creative
         link: /creative
